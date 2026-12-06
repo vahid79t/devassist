@@ -8,14 +8,14 @@ def main() -> None:
     title = "Kubernetes pod is restarting"
     description = "The pod enters CrashLoopBackOff after deployment."
 
-    ticket1 = Ticket(title, description, priority=TicketPriority.LOW)
+    ticket1 = Ticket(title, description,creator="Vahid", priority=TicketPriority.LOW)
 
     print("Ticket 1:")
     print(ticket1.priority.value)
 
     ticket2 = Ticket(
         "Production is down",
-        "All users are affected.",
+        "All users are affected.",creator="Vahid",
     )
 
     print("Ticket 2:")
@@ -24,7 +24,7 @@ def main() -> None:
     ticket3 = Ticket(
         "Production is not available ",
         "All users are affected.",
-        priority=TicketPriority.HIGH,
+        priority=TicketPriority.HIGH,creator="Vahid",
     )
 
     print("Ticket 3:")
@@ -33,7 +33,7 @@ def main() -> None:
     ticket4 = Ticket(
         "Production is inprogress ",
         "All users are affected.",
-        priority=TicketPriority.CRITICAL,
+        priority=TicketPriority.CRITICAL,creator="Vahid",
     )
 
     print("Ticket 4:")
@@ -45,6 +45,8 @@ def main() -> None:
     print(ticket4.created_at.hour)
     print(ticket4.created_at.minute)
     print(ticket4.created_at.second)
+
+    print(ticket1)
 
 if __name__ == "__main__":
     main()

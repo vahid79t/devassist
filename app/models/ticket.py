@@ -38,3 +38,6 @@ class Ticket:
             "Ticket must be 'in_progress'.")
         self.status = TicketStatus.RESOLVED
         self.updated_at = datetime.now()
+
+    def __str__(self) -> str:
+        return f"{self.title} - {self.priority.value} - {self.status.value}"
