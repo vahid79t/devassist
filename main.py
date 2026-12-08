@@ -48,5 +48,9 @@ def main() -> None:
 
     print(ticket1)
 
+    print(ticket1 == ticket1)
+    print(ticket1 == ticket2)
+    print(ticket1 is ticket2)
+
 if __name__ == "__main__":
     main()

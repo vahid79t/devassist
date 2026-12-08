@@ -9,6 +9,8 @@ from datetime import datetime
 class Ticket:
     def __init__(self, title: str, description: str, creator: str, priority: TicketPriority = TicketPriority.MEDIUM ,category: TicketCategory = TicketCategory.GENERAL, assignee: str | None = None ) -> None:
         self.title = title
+        if not title:
+            raise ValueError("title cannot be empty")
         self.description = description
         self.status = TicketStatus.OPEN
         self.id: UUID = uuid4()
@@ -20,7 +22,7 @@ class Ticket:
         if not isinstance(priority, TicketPriority):
             raise TypeError("priority must be a TicketPriority")
         self.priority = priority
-       
+        
     def get_summary(self) -> str:
         return f"{self.title} - {self.description}"
 
@@ -41,3 +43,17 @@ class Ticket:
 
     def __str__(self) -> str:
         return f"{self.title} - {self.priority.value} - {self.status.value}"
+
+    def __repr__(self) -> str:
+        return (
+            f"Ticket(id={self.id}, "
+            f"title='{self.title}', "
+            f"status='{self.status.value}', "
+            f"priority='{self.priority.value}')"
+        )
+
+    def __eq__(self, other) -> bool:
+        if not isinstance(other, Ticket):
+            return False
+
+        return self.id == other.id
