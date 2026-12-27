@@ -1,6 +1,7 @@
 from app.models.ticket import Ticket
 from app.enums.ticket_priority import TicketPriority
-
+from app.models.user import User
+from app.enums.user_role import UserRole
 
 def main() -> None:
     print("DevAssist is starting...")
@@ -51,6 +52,45 @@ def main() -> None:
     print(ticket1 == ticket1)
     print(ticket1 == ticket2)
     print(ticket1 is ticket2)
+    user1 = User(
+        username="vahid",
+        full_name="Vahid Tavakoli",
+        email="vahid@example.com"
+    )
+    user2 = User(
+        username="majid",
+        full_name="majid Tavakoli",
+        email="majid@example.com"
+    )
+    print(user1.username)
+    print(user1.full_name)
+    print(user1.email)
+    print(user1.id)
+    print(user2.id)
+    print(user1.id == user2.id)
+    print(type(user1.id))
 
+    user4 = User(
+    username="vahid",
+    full_name="Vahid Tavakoli",
+    email="vahid@example.com",
+    role=UserRole.ADMIN
+    )
+
+    user5 = User(
+        username="majid",
+        full_name="Majid Tavakoli",
+        email="majid@example.com",
+        role=UserRole.ENGINEER
+    )
+
+    user6 = User(
+        username="alex",
+        full_name="Alex Smith",
+        email="alex@example.com"
+    )
+    print(user4.role.value)
+    print(user5.role.value)
+    print(user6.role.value)
 if __name__ == "__main__":
     main()

@@ -1,5 +1,6 @@
 from app.enums.ticket_status import TicketStatus
 from app.exceptions.ticket_exceptions import InvalidTicketStatusTransitionError
+from app.exceptions.ticket_exceptions import TicketValidationError
 from app.enums.ticket_priority import TicketPriority
 from app.enums.ticket_category import TicketCategory
 from uuid import UUID, uuid4 ###this for generating id 
@@ -8,10 +9,14 @@ from datetime import datetime
 
 class Ticket:
     def __init__(self, title: str, description: str, creator: str, priority: TicketPriority = TicketPriority.MEDIUM ,category: TicketCategory = TicketCategory.GENERAL, assignee: str | None = None ) -> None:
+        title = title.strip()
+        self._validate_title(title)
         self.title = title
-        if not title:
-            raise ValueError("title cannot be empty")
+        description = description.strip()
+        self._validate_description(description)
         self.description = description
+
+        
         self.status = TicketStatus.OPEN
         self.id: UUID = uuid4()
         self.creator = creator
@@ -22,7 +27,23 @@ class Ticket:
         if not isinstance(priority, TicketPriority):
             raise TypeError("priority must be a TicketPriority")
         self.priority = priority
+
+    def _validate_description(self, description: str) -> None:
+        if not description:
+            raise TicketValidationError("description cannot be empty")
+        if len(description) < 10:
+            raise TicketValidationError("description must contain at least 10 characters")
+        if len(description) > 2000:
+            raise TicketValidationError("description cannot exceed 2000 characters")
         
+    def _validate_title(self, title: str) -> None:
+        if not title:
+            raise TicketValidationError("title cannot be empty")
+        if len(title) < 5:
+            raise TicketValidationError("title must contain at least 5 characters")
+
+        if len(title) > 100:
+            raise TicketValidationError("title cannot exceed 100 characters")   
     def get_summary(self) -> str:
         return f"{self.title} - {self.description}"
 
@@ -33,6 +54,7 @@ class Ticket:
             "Ticket must be 'open'.")
         self.status = TicketStatus.IN_PROGRESS
         self.updated_at = datetime.now()
+
     def resolve(self) -> None:
        
         if self.status != TicketStatus.IN_PROGRESS:
