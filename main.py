@@ -2,6 +2,8 @@ from app.models.ticket import Ticket
 from app.enums.ticket_priority import TicketPriority
 from app.models.user import User
 from app.enums.user_role import UserRole
+from app.exceptions.user_exceptions import UserValidationError
+from app.exceptions.user_exceptions import InvalidUserStatusTransitionError
 
 def main() -> None:
     print("DevAssist is starting...")
@@ -92,5 +94,55 @@ def main() -> None:
     print(user4.role.value)
     print(user5.role.value)
     print(user6.role.value)
+    try:
+        valid_user=User(
+            username="  vahid  ",
+            full_name=" tavakkkoli",
+            email=" vahid@gmail.com "
+        )
+        print("User created successfully")
+        print(valid_user.username)
+        print(valid_user.full_name)
+        print(valid_user.email)
+        print(valid_user.id)
+        print(valid_user.role.value)
+    except UserValidationError as e:
+        print(f"Validation failed: {e}")
+    try:
+        invalid_user = User(
+        username="",
+        full_name="Vahid Tavakoli",
+        email="vahid@example.com"
+    )
+
+        print("TEST FAILED: Invalid username accepted")
+
+    except UserValidationError as e:
+        print(type(e))
+        print(type(e).__name__)
+        print(str(e))
+        print(e.args)
+        print(f"TEST PASSED: {e}")
+    user1.is_active = False
+
+    print(user1.is_active)
+
+    user1.activate()
+
+    print(user1.is_active)
+
+    user7 = User(
+    username="alex",
+    full_name="Alex Smith",
+    email="alex@example.com"
+)
+
+    try:
+        user7.activate()
+
+    except InvalidUserStatusTransitionError as e:
+        print(f"Account operation failed: {e}")
+
+    print(user7.is_active)
 if __name__ == "__main__":
     main()
