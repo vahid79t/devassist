@@ -62,13 +62,7 @@ class User:
             raise UserValidationError("email cannot contain whitespace")
       if len(email)>254:
          raise UserValidationError("email cannot exceed 254 characters")
-      
-   def __eq__(self,other):
-      if not isinstance(other,User):
-         return False
-   
-      return self.id == other.id
-   
+        
    def activate(self) -> None:
         
         if self.is_active == True:
@@ -82,4 +76,21 @@ class User:
            raise InvalidUserStatusTransitionError("User account is already deactivated")
          
         self.is_active = False
-   
+
+   def __str__(self) -> str:
+      status="Active" if self.is_active else "Inactive"
+      return f"{self.username} - {self.full_name} - {self.role.value} - {status}"
+
+   def __repr__(self) -> str:
+      return (
+         f"User(id={self.id}, "
+         f"username='{self.username}', "
+         f"full_name='{self.full_name}', "
+         f"role='{self.role.value}', "
+         f"is_active={self.is_active})"
+      )
+      
+   def __eq__(self,other):
+      if not isinstance(other,User):
+         return False
+      return self.id == other.id
